@@ -1,12 +1,24 @@
-import { Text, View, StyleSheet } from 'react-native';
-import { multiply } from 'react-native-my-battery-module';
+import { Button, StyleSheet, View } from 'react-native';
+import { getBatteryLevel } from 'react-native-my-battery-module';
 
-const result = multiply(3, 7);
+async function testBattery() {
+  try {
+    const level = await getBatteryLevel();
+    console.log('Battery level:', level);
+  } catch (e) {
+    console.error(e);
+  }
+}
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text>Result: {result}</Text>
+      <Button
+        title="Test Battery"
+        onPress={() => {
+          testBattery();
+        }}
+      />
     </View>
   );
 }

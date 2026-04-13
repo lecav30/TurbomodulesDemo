@@ -1,10 +1,13 @@
 #import "MyBatteryModule.h"
 
 @implementation MyBatteryModule
-- (NSNumber *)multiply:(double)a b:(double)b {
-    NSNumber *result = @(a * b);
+- (void)getBatteryLevel:(RCTPromiseResolveBlock)resolve
+                 reject:(RCTPromiseRejectBlock)reject
+{
+  UIDevice.currentDevice.batteryMonitoringEnabled = YES;
+  float level = UIDevice.currentDevice.batteryLevel * 100;
 
-    return result;
+  resolve(@(level));
 }
 
 - (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
